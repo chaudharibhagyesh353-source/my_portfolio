@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>{% block title %}{{ name }} | {{ title }}{% endblock %}</title>
+  <meta name="description" content="Premium Animated Portfolio of Bhagyesh Chaudhari - Aspiring Full Stack Developer, Django & Mobile Developer. Creating scalable digital experiences.">
+  <meta name="keywords" content="Bhagyesh Chaudhari, Full Stack Developer, Django, React, Flutter, Python, Portfolio, Developer Portfolio, India">
+  <meta name="author" content="Bhagyesh Chaudhari">
+  
+  <!-- Icons / Fonts -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  
+  <!-- Tailwind CSS (for layout utilities) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0B0B0B',
+            accent: '#00D9FF',
+            purple: '#7B61FF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-primary text-white">
+
+  <!-- ── CUSTOM CURSOR ── -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="cursor-text"></div>
+
+  <!-- ── LOADING SCREEN ── -->
+  <div id="loader">
+    <!-- Subtle interactive dot grids in background -->
+    <div class="loader-dot-grid"></div>
+    
+    <div class="loader-name-wrap">
+      <div class="loader-name">BHAGYESH<span class="accent">.</span>C</div>
+    </div>
+    
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    
+    <div class="loader-percent">0%</div>
+    <div class="loader-tagline">Building scalable digital experiences.</div>
+  </div>
+
+  <!-- ── BACKGROUND PARTICLES ── -->
+  <div id="particles-js" class="fixed inset-0 pointer-events-none z-0 opacity-20"></div>
+
+  <!-- ── HEADER / NAVIGATION ── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="font-extrabold uppercase tracking-tighter">BHAGYESH</span>
+      <div class="logo-dot"></div>
+    </a>
+    
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- CTA hire me / contact button -->
+    <a href="#contact" class="nav-cta hidden md:inline-block">Get In Touch</a>
+
+    <!-- Hamburger icon for mobile menu -->
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile navigation drawer -->
+  <div class="nav-mobile">
+    <button class="nav-close">&times;</button>
+    <a href="#about">01 // About</a>
+    <a href="#skills">02 // Skills</a>
+    <a href="#experience">03 // Experience</a>
+    <a href="#projects">04 // Projects</a>
+    <a href="#contact">05 // Contact</a>
+  </div>
+
+  <!-- ── CONTENT ── -->
+  <main class="relative z-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ── SCROLL TO TOP ── -->
+  <button id="scroll-top" aria-label="Scroll to top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- ── SCRIPTS ── -->
+  <!-- GSAP Core & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- 3D Tilt.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+  <!-- Particle simulation background -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="{% static 'js/loader.js' %}"></script>
+  <script src="{% static 'js/cursor.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <script>
+    // Initialize Particles.js background
+    particlesJS('particles-js', {
+      "particles": {
+        "number": {
+          "value": 50,
+          "density": { "enable": true, "value_area": 800 }
+        },
+        "color": { "value": "#00D9FF" },
+        "shape": { "type": "circle" },
+        "opacity": {
+          "value": 0.2,
+          "random": true,
+          "anim": { "enable": true, "speed": 1, "opacity_min": 0.05, "sync": false }
+        },
+        "size": {
+          "value": 2,
+          "random": true,
+          "anim": { "enable": false }
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#7B61FF",
+          "opacity": 0.08,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 1.2,
+          "direction": "none",
+          "random": true,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false,
+        }
+      },
+      "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": false } } },
+      "retina_detect": true
+    });
+
+    // Make Lucide render correctly
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
